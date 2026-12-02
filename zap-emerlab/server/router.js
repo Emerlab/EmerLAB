@@ -496,7 +496,9 @@ async function lerMensagensDoBanco(waId, meta, tamanho = 50) {
         const base = atual && !(linha.origem === 'wati' && atual.origem !== 'wati') ? atual : linha
         porId.set(id, { ...base, status: melhorStatus(atual?.status || '', linha.status || '') })
     }
-    const unicas = [...porId.values()].sort((a, b) => msData(b.em) - msData(a.em))
+    // ordena pelo item da WATI (created), não pela coluna `em` das linhas antigas, gravada pelo `timestamp`
+    const horaDaLinha = (l) => msData(emDaMensagemWati(l.raw) || l.em)
+    const unicas = [...porId.values()].sort((a, b) => horaDaLinha(b) - horaDaLinha(a))
     const pagina = unicas.slice(0, tamanho)
     // mídia/template que só o webhook trouxe: o formato do webhook não é igual ao do getMessages, então confere na WATI
     if (pagina.some((l) => l.origem === 'webhook' && String(l.raw?.type || 'text').toLowerCase() !== 'text')) return null
@@ -939,13 +941,18 @@ function isoDaWati(bruto) {
     return Number.isFinite(t) ? new Date(t).toISOString() : null
 }
 
+// Hora da mensagem pelo relógio da WATI (`created`), não pelo `timestamp`. Em mensagem enviada pela tela da WATI o
+// `timestamp` sai do relógio do computador do atendente: com o relógio adiantado, a mensagem aparecia minutos à
+// frente e as respostas do cliente subiam para antes dela. O `timestamp` só vale quando não há `created`.
 function emDaMensagemWati(m) {
     if (!m) return null
+    const viaCreated = isoDaWati(m.created)
+    if (viaCreated) return viaCreated
     if (m.timestamp != null && m.timestamp !== '') {
         const viaTs = isoDaWati(m.timestamp)
         if (viaTs) return viaTs
     }
-    return isoDaWati(m.created) || isoDaWati(m.em) || null
+    return isoDaWati(m.em) || null
 }
 
 // O que conferir decide pelo banco (igual em todas as instâncias da Vercel), não pela memória da instância:
@@ -2259,6 +2266,9 @@ async function processarWebhook(b) {
     const minha = Boolean(b.owner) || EVENTOS_ENVIADOS.has(evento) || /^templateMessage/i.test(evento) || String(b.type || '').toLowerCase() === 'template'
     if (await etapa('webhook: dedupe', () => jaRegistrada(b, minha))) return
     const texto = textoPrevia(b.type, b.text || b.finalText)
+    // mensagem enviada chega no webhook sem `created`: vale a hora em que chegou aqui (o `timestamp` dela vem do
+    // relógio do computador do atendente). Guarda essa hora no item para o banco e o chat usarem a mesma.
+    if (!b.created && minha) b = { ...b, created: new Date().toISOString() }
     const em = emDaMensagemWati(b) || new Date().toISOString()
     // guarda o wamid primeiro (é o que o "Responder" precisa e o que barra as cópias); sem a tabela, segue normal
     if (b.whatsappMessageId) {
