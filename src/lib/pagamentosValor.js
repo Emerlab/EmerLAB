@@ -40,3 +40,33 @@ export function valorLiquidoRpa(valor) {
 export function valorAReceber(tipoRepasse, bruto) {
     return ehTipoRpa(tipoRepasse) ? valorLiquidoRpa(bruto) ?? Number(bruto || 0) : Number(bruto || 0)
 }
+
+const centavos = (n) => Math.round((Number(n) || 0) * 100)
+
+/**
+ * Somatórias da lista de registros, em centavos inteiros para não acumular erro de ponto flutuante.
+ * `bruto` soma o valor lançado; `liquido` soma o que o prestador recebe (RPA com 11% retido por mês);
+ * `pago`/`aberto` separam o líquido pelo status de pagamento. Registros sem valor contam em `semValor`.
+ */
+export function resumirTotaisPagamentos(registros) {
+    const t = { qtd: 0, semValor: 0, bruto: 0, liquido: 0, pago: 0, aberto: 0, qtdPago: 0, qtdAberto: 0, retidoRpa: 0 }
+    for (const r of registros || []) {
+        t.qtd += 1
+        if (r.pago) t.qtdPago += 1
+        else t.qtdAberto += 1
+        const v = Number(r.valor)
+        if (r.valor == null || r.valor === '' || !Number.isFinite(v)) {
+            t.semValor += 1
+            continue
+        }
+        const bruto = centavos(v)
+        const liquido = centavos(valorAReceber(r.tipoRepasse, v))
+        t.bruto += bruto
+        t.liquido += liquido
+        t.retidoRpa += bruto - liquido
+        if (r.pago) t.pago += liquido
+        else t.aberto += liquido
+    }
+    for (const k of ['bruto', 'liquido', 'pago', 'aberto', 'retidoRpa']) t[k] /= 100
+    return t
+}

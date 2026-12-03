@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795009152.6251967,
-    "seen": 1795014322.7344513,
-    "ast_hash": "7dc40cb709126101e91171970cfb3819",
+    "mtime": 1796319680.288218,
+    "seen": 1796319811.8493102,
+    "ast_hash": "f71ed34fef2cb2db68f4ec896cf64ccc",
     "semantic_hash": ""
   },
   "postcss.config.js": {
@@ -1596,9 +1596,9 @@
     "semantic_hash": ""
   },
   "src/lib/pagamentosValor.js": {
-    "mtime": 1794839418.3456175,
-    "seen": 1794847133.2530427,
-    "ast_hash": "0e04ee0518fd17bef2a83119157150e4",
+    "mtime": 1796322214.1974907,
+    "seen": 1796322339.4058564,
+    "ast_hash": "bbe1c932be27f42340c07877775bbe3e",
     "semantic_hash": ""
   },
   "src/lib/parseCodigosEmMassa.js": {
@@ -1956,9 +1956,9 @@
     "semantic_hash": ""
   },
   "src/pages/Configuracoes/ImpressaoEtiquetas/ConfigImpressaoEtiquetas.jsx": {
-    "mtime": 1795113780.3475187,
-    "seen": 1795613151.697313,
-    "ast_hash": "0f6fe5f0f03bbfd1038ed33eeb8ca3a1",
+    "mtime": 1796324399.9646716,
+    "seen": 1796324475.6684754,
+    "ast_hash": "97d50ed35b3758e09d3ca9b9ae681dc4",
     "semantic_hash": ""
   },
   "src/pages/Configuracoes/ObservacoesHonorarios/ConfigObservacoesHonorarios.jsx": {
@@ -2238,9 +2238,9 @@
     "semantic_hash": ""
   },
   "src/pages/Pagamentos/PagamentosRegistro.jsx": {
-    "mtime": 1794839614.376437,
-    "seen": 1794847133.2668567,
-    "ast_hash": "c35cf44d2f869f8226dcfbde0e6df372",
+    "mtime": 1796322253.7953427,
+    "seen": 1796322339.4239974,
+    "ast_hash": "dc5bbb270209fe49fb74f84d70b2e9be",
     "semantic_hash": ""
   },
   "src/pages/Pagamentos/PagamentosResumo.jsx": {
@@ -2520,15 +2520,15 @@
     "semantic_hash": ""
   },
   "zap-emerlab/server/router.js": {
-    "mtime": 1795613082.0268912,
-    "seen": 1795613151.707434,
-    "ast_hash": "9adabbc135cb9f2f023e875ebb625aac",
+    "mtime": 1796235732.7187166,
+    "seen": 1796319362.0133488,
+    "ast_hash": "22c4a729db8d04df47981e1e9dc0a8a4",
     "semantic_hash": ""
   },
   "zap-emerlab/server/wati.js": {
-    "mtime": 1795027041.0145192,
-    "seen": 1795613151.7076192,
-    "ast_hash": "61677ee0704a26ed817a5bfce56d374c",
+    "mtime": 1795699416.4852223,
+    "seen": 1796319362.0134022,
+    "ast_hash": "b919b64c2ba0269b9684145a9ef20890",
     "semantic_hash": ""
   },
   "zap-emerlab/src/App.jsx": {
@@ -3462,9 +3462,9 @@
     "semantic_hash": ""
   },
   "zap-emerlab/server/tempoReal.js": {
-    "mtime": 1793971170.7042975,
-    "seen": 1793972285.3914976,
-    "ast_hash": "b2c389eef9b353f125091866f7ad0011",
+    "mtime": 1795699416.4830704,
+    "seen": 1796319362.01339,
+    "ast_hash": "39744589fde28bbab02ba347b3e54a42",
     "semantic_hash": ""
   },
   "zap-emerlab/src/clienteMs.js": {
@@ -3600,9 +3600,9 @@
     "semantic_hash": ""
   },
   "zap-emerlab/server/router.conferencia.test.js": {
-    "mtime": 1793971170.7016253,
-    "seen": 1793972285.3914948,
-    "ast_hash": "ec715df429b61ddf186accec27fe428a",
+    "mtime": 1796234635.8606336,
+    "seen": 1796319362.0133405,
+    "ast_hash": "d5d841e95b5a5550baaf5f9388fb6c47",
     "semantic_hash": ""
   },
   "zap-emerlab/vitest.config.js": {
@@ -3828,9 +3828,9 @@
     "semantic_hash": ""
   },
   "zap-emerlab/server/router.lista.test.js": {
-    "mtime": 1794229451.378672,
-    "seen": 1794335483.4254591,
-    "ast_hash": "120c6339acba47a449f304390f7939d6",
+    "mtime": 1795704344.072521,
+    "seen": 1796319362.0133655,
+    "ast_hash": "7009adde921221a204be3dbea7338b6c",
     "semantic_hash": ""
   },
   "zap-emerlab/src/ocio.js": {
@@ -4572,9 +4572,9 @@
     "semantic_hash": ""
   },
   "zap-emerlab/server/router.atribuicao.test.js": {
-    "mtime": 1795613105.0307333,
-    "seen": 1795613151.7073476,
-    "ast_hash": "439b5f4f4c7c1d9baa0ee41d78661ab1",
+    "mtime": 1795699577.0395846,
+    "seen": 1796319362.0133274,
+    "ast_hash": "56809ba8825570225308efa8e66a12f7",
     "semantic_hash": ""
   },
   "docs/api/planos.md": {
@@ -4655,10 +4655,100 @@
     "ast_hash": "1430d4e7390ea3b0bbfa1746a3048414",
     "semantic_hash": ""
   },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/PainelLerQr.jsx": {
+    "mtime": 1796324395.7385304,
+    "seen": 1796324475.6686127,
+    "ast_hash": "0d4a9395cd2cb21293e95f43de29a5af",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/codigoTag.js": {
+    "mtime": 1796319089.828017,
+    "seen": 1796319361.9905148,
+    "ast_hash": "dfb79c1e4128e697ff87c0d74db323f8",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/codigoTag.test.js": {
+    "mtime": 1796319090.4775457,
+    "seen": 1796319361.9905183,
+    "ast_hash": "2b4f2b338d629d53b36ef871282f069c",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/dadosEmerdog.js": {
+    "mtime": 1796319091.0992072,
+    "seen": 1796319361.9905217,
+    "ast_hash": "5dfb612e054b8e96014207d429649f56",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/dadosEmerdog.test.js": {
+    "mtime": 1796319091.7566805,
+    "seen": 1796319361.9905252,
+    "ast_hash": "863c6981259c2f8361b55b56151200f8",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/emerdog-ponte.user.js": {
+    "mtime": 1796323600.2323532,
+    "seen": 1796324165.5898461,
+    "ast_hash": "f345f52376f83aebb2f9d562ca3876c9",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/ponteEmerdog.js": {
+    "mtime": 1796319131.086484,
+    "seen": 1796319361.990534,
+    "ast_hash": "5f207f082c604439f1b264927c14b950",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/ponteEmerdog.test.js": {
+    "mtime": 1796319154.829679,
+    "seen": 1796319361.9905374,
+    "ast_hash": "ac31228623bc4665696ef813bc253c5f",
+    "semantic_hash": ""
+  },
+  "zap-emerlab/server/etapas.js": {
+    "mtime": 1795699416.4788396,
+    "seen": 1796319362.0123086,
+    "ast_hash": "fc870ac6fa3ebef1a997adc92ec8ebc3",
+    "semantic_hash": ""
+  },
+  "zap-emerlab/server/etapas.test.js": {
+    "mtime": 1795699416.4799328,
+    "seen": 1796319362.0123134,
+    "ast_hash": "1d92cde453d9ee8ba5791088c3759ee1",
+    "semantic_hash": ""
+  },
+  "zap-emerlab/server/router.mensagens-banco.test.js": {
+    "mtime": 1795704316.5981817,
+    "seen": 1796319362.0133798,
+    "ast_hash": "e2ce37479e77efbb5a0951978cfad198",
+    "semantic_hash": ""
+  },
+  "zap-emerlab/server/wati.limite.test.js": {
+    "mtime": 1795699416.4862194,
+    "seen": 1796319362.0134084,
+    "ast_hash": "058c3825f1d4bd745e1c52a8580f6056",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-03-etiquetas-por-qr-design.md": {
+    "mtime": 1796319368.4692974,
+    "seen": 1796319811.9413905,
+    "ast_hash": "4e34ed3beaf7c16abd730621fe253a53",
+    "semantic_hash": ""
+  },
+  "src/pages/Configuracoes/ImpressaoEtiquetas/qr/LeitorCamera.jsx": {
+    "mtime": 1796324061.3177705,
+    "seen": 1796324165.589388,
+    "ast_hash": "2538decfeace3f48964e76a0f1a63d96",
+    "semantic_hash": ""
+  },
+  "src/lib/pagamentosValor.test.js": {
+    "mtime": 1796322214.2234044,
+    "seen": 1796322339.405861,
+    "ast_hash": "21979d8e79da702ce5fe18b5cc5a8ade",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1795009152.6242287,
-    "seen": 1795014322.8110335,
-    "ast_hash": "e6dc1cec14d8d8d9d70dbc28a0a91cc2",
+    "mtime": 1796319680.406935,
+    "seen": 1796319811.9562573,
+    "ast_hash": "1b4fef05f7b68a55fa2031620234b5d4",
     "semantic_hash": ""
   },
   "zap-emerlab/package-lock.json": {

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { confirmarAcao } from '../../../lib/dialogos.js'
 import CredenciamentoMainAlert from '../../../components/Toast/CredenciamentoMainAlert.jsx'
 import { PageHeader, buttonClassName } from '../../../components/ui'
@@ -14,6 +14,7 @@ import {
 } from '../../../lib/configuracoes/etiquetasEndereco.js'
 import '../../Credenciamento/Credenciamento_main/Credenciamento_main.css'
 import './ConfigImpressaoEtiquetas.css'
+import PainelLerQr from './qr/PainelLerQr.jsx'
 
 const VAZIA = () => ({ nome: '', endereco: '', localidade: '', cep: '' })
 
@@ -46,6 +47,44 @@ const ConfigImpressaoEtiquetas = () => {
             while (next.length < ETIQUETAS_POR_PAGINA) next.push(VAZIA())
             return next
         })
+    }
+
+    // Etiqueta vinda do leitor de QR: ocupa a primeira linha vazia ou entra no fim.
+    // Chave de igualdade: os 4 campos impressos, sem acento/caixa/espaços/pontuação.
+    const chaveEtiqueta = (e) =>
+        ['nome', 'endereco', 'localidade', 'cep']
+            .map((k) =>
+                String(e[k] ?? '')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toUpperCase()
+                    .replace(/[^A-Z0-9]/g, ''),
+            )
+            .join('|')
+
+    const itensRef = useRef(itens)
+    useEffect(() => {
+        itensRef.current = itens
+    }, [itens])
+
+    /** Adiciona a etiqueta lida por QR; se já existe uma igual, só anota a tag nela. Devolve 'nova' | 'repetida'. */
+    const adicionarDoQr = (et) => {
+        const chave = chaveEtiqueta(et)
+        const atual = itensRef.current
+        const igual = atual.findIndex((e) => (e.nome || e.endereco || e.localidade || e.cep) && chaveEtiqueta(e) === chave)
+        const next = [...atual]
+        if (igual >= 0) {
+            const tags = new Set(String(next[igual]._qr || '').split(', ').filter(Boolean))
+            if (et._qr) tags.add(et._qr)
+            next[igual] = { ...next[igual], _qr: [...tags].join(', ') }
+        } else {
+            const vazia = next.findIndex((e) => !e.nome && !e.endereco && !e.localidade && !e.cep)
+            if (vazia >= 0) next[vazia] = et
+            else next.push(et)
+        }
+        itensRef.current = next
+        setItens(next)
+        return igual >= 0 ? 'repetida' : 'nova'
     }
 
     const limpar = () => {
@@ -221,6 +260,8 @@ const ConfigImpressaoEtiquetas = () => {
                 </p>
             </section>
 
+            <PainelLerQr onEtiqueta={adicionarDoQr} disabled={Boolean(busy)} />
+
             <section className="config_etiquetas_card">
                 <h2 className="config_etiquetas_h2">Prévia / edição</h2>
                 {comAviso > 0 ? (
@@ -232,7 +273,14 @@ const ConfigImpressaoEtiquetas = () => {
                     {itens.map((et, idx) => (
                         <article key={idx} className={`config_etiquetas_item${avisosPorItem[idx].length ? ' tem-aviso' : ''}`}>
                             <header className="config_etiquetas_item_head">
-                                <span>#{idx + 1}</span>
+                                <span className="config_etiquetas_item_num">
+                                    #{idx + 1}
+                                    {et._qr ? (
+                                        <code className="config_etiquetas_item_qr" title="Tag de origem (não sai impresso)">
+                                            {et._qr}
+                                        </code>
+                                    ) : null}
+                                </span>
                                 <button
                                     type="button"
                                     className={buttonClassName({
@@ -255,7 +303,17 @@ const ConfigImpressaoEtiquetas = () => {
                                     ))}
                                 </ul>
                             ) : null}
-                            <label>
+                            <div
+                                className={`config_etiquetas_papel${et.nome || et.endereco || et.localidade || et.cep ? '' : ' is-vazio'}`}
+                                aria-hidden="true"
+                            >
+                                <strong>{et.nome || 'NOME COMPLETO'}</strong>
+                                <span>{et.endereco || 'RUA, NÚMERO'}</span>
+                                <span>{et.localidade || 'BAIRRO - CIDADE - UF'}</span>
+                                <span>{et.cep || '00000-000'}</span>
+                            </div>
+                            <div className="config_etiquetas_campos">
+                            <label className="is-largo">
                                 Nome
                                 <input
                                     value={et.nome}
@@ -263,7 +321,7 @@ const ConfigImpressaoEtiquetas = () => {
                                     placeholder="NOME COMPLETO"
                                 />
                             </label>
-                            <label>
+                            <label className="is-largo">
                                 Endereço
                                 <input
                                     value={et.endereco}
@@ -287,6 +345,7 @@ const ConfigImpressaoEtiquetas = () => {
                                     placeholder="95000-000"
                                 />
                             </label>
+                            </div>
                         </article>
                     ))}
                 </div>

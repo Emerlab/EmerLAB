@@ -41,6 +41,7 @@ import {
     normalizarValorMonetarioEntrada,
     ehTipoRpa,
     valorLiquidoRpa,
+    resumirTotaisPagamentos,
 } from '../../lib/pagamentosValor.js'
 import { lerRelatorioXlsx, linhasResumoMassa } from '../../lib/repasse/lerRelatorioExcel.js'
 import {
@@ -516,7 +517,11 @@ export default function PagamentosRegistro() {
         const termo = normalizarTextoBusca(buscaNome)
         let lista = [...registrosComRepasseAtualizado]
         if (termo) {
-            lista = lista.filter((r) => normalizarTextoBusca(r.prestadorNome).includes(termo))
+            lista = lista.filter(
+                (r) =>
+                    normalizarTextoBusca(r.prestadorNome).includes(termo) ||
+                    normalizarTextoBusca(r.chavePix).includes(termo),
+            )
         }
         if (filtroTipo) {
             lista = lista.filter((r) => String(r.tipoRepasse || '').toLowerCase() === filtroTipo)
@@ -584,10 +589,18 @@ export default function PagamentosRegistro() {
         return lista
     }, [registrosComRepasseAtualizado, buscaNome, filtroTipo, filtroRelatorio, relatorios, filtroResposta, filtroPago, ordenarCol, ordenarDir, filaRapida, pertenceFila])
 
-    const totalValor = useMemo(
-        () => linhasFiltradas.reduce((s, r) => s + (Number(r.valor) || 0), 0),
-        [linhasFiltradas],
-    )
+    const totais = useMemo(() => resumirTotaisPagamentos(linhasFiltradas), [linhasFiltradas])
+
+    /** Filtros além da competência (a competência define o que é carregado e não é "limpa"). */
+    const qtdFiltrosAtivos = [buscaNome.trim(), filtroTipo, filtroResposta, filtroPago, relatorios !== null ? filtroRelatorio : ''].filter(Boolean).length
+    const limparFiltros = useCallback(() => {
+        setBuscaNome('')
+        setFiltroTipo('')
+        setFiltroResposta('')
+        setFiltroPago('')
+        setFiltroRelatorio('')
+        setFilaRapida('')
+    }, [])
 
     const alternarOrdenacao = (col) => {
         if (ordenarCol === col) setOrdenarDir((d) => (d === 'asc' ? 'desc' : 'asc'))
@@ -1410,7 +1423,8 @@ export default function PagamentosRegistro() {
                         className="ek-input"
                         value={buscaNome}
                         onChange={(e) => setBuscaNome(e.target.value)}
-                        placeholder="Filtrar por nome…"
+                        placeholder="Nome ou chave PIX…"
+                        aria-label="Buscar por nome do prestador ou chave PIX"
                     />
                 </label>
                 <label className="ek-field ek-field--half">
@@ -1460,6 +1474,13 @@ export default function PagamentosRegistro() {
                             <option value="divergente">Total não confere</option>
                         </SelectDropdown>
                     </label>
+                )}
+                {qtdFiltrosAtivos > 0 && (
+                    <div className="ek-field pag_reg_limpar_wrap">
+                        <button type="button" className="ek-btn ek-btn--ghost pag_reg_limpar" onClick={limparFiltros}>
+                            Limpar filtros ({qtdFiltrosAtivos})
+                        </button>
+                    </div>
                 )}
                 <div className="ek-toolbar__actions">
                     {podeEditar && (
@@ -1900,12 +1921,36 @@ export default function PagamentosRegistro() {
                 </section>
             )}
 
-            <div className="pag_reg_resumo">
-                <span>
-                    {rotuloFiltroCompetencia} · {linhasFiltradas.length} registro(s)
-                </span>
-                <strong>Total: {formatarValorMonetarioBr(totalValor)}</strong>
-            </div>
+            {!(filaRapida === 'pagar' && repasseAtivo) && (
+                <section className="pag_reg_resumo" aria-label="Somatórias da lista filtrada" aria-live="polite">
+                    <p className="pag_reg_resumo_ctx">
+                        {rotuloFiltroCompetencia} · {totais.qtd} registro(s)
+                        {qtdFiltrosAtivos > 0 || filaRapida ? ' (filtrados)' : ''}
+                        {totais.semValor > 0 ? ` · ${totais.semValor} sem valor` : ''}
+                    </p>
+                    <dl className="pag_reg_totais">
+                        <div className="pag_reg_total">
+                            <dt>Bruto</dt>
+                            <dd>{formatarValorMonetarioBr(totais.bruto)}</dd>
+                        </div>
+                        <div
+                            className="pag_reg_total"
+                            title={totais.retidoRpa > 0 ? `RPA: ${formatarValorMonetarioBr(totais.retidoRpa)} retidos (11% por mês)` : undefined}
+                        >
+                            <dt>Líquido{totais.retidoRpa > 0 ? ' (−11% RPA)' : ''}</dt>
+                            <dd>{formatarValorMonetarioBr(totais.liquido)}</dd>
+                        </div>
+                        <div className="pag_reg_total pag_reg_total--ok">
+                            <dt>Pago · {totais.qtdPago}</dt>
+                            <dd>{formatarValorMonetarioBr(totais.pago)}</dd>
+                        </div>
+                        <div className="pag_reg_total pag_reg_total--aberto">
+                            <dt>Em aberto · {totais.qtdAberto}</dt>
+                            <dd>{formatarValorMonetarioBr(totais.aberto)}</dd>
+                        </div>
+                    </dl>
+                </section>
+            )}
 
             {repasseAtivo && (
                 <div className="pag_reg_filas" role="group" aria-label="Filas do repasse">
@@ -1996,7 +2041,16 @@ export default function PagamentosRegistro() {
                                 {linhasFiltradas.length === 0 && (
                                     <tr>
                                         <td colSpan={colSpanTabelaVazia} className="pag_reg_empty">
-                                            Nenhum registro no intervalo De–Até selecionado.
+                                            {registros.length > 0 && (qtdFiltrosAtivos > 0 || filaRapida) ? (
+                                                <>
+                                                    Nenhum registro com os filtros atuais.{' '}
+                                                    <button type="button" className="pag_reg_link" onClick={limparFiltros}>
+                                                        Limpar filtros
+                                                    </button>
+                                                </>
+                                            ) : (
+                                                'Nenhum registro no intervalo De–Até selecionado.'
+                                            )}
                                         </td>
                                     </tr>
                                 )}

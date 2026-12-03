@@ -467,21 +467,71 @@
 }
 
 .pag_reg_resumo {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
     width: 100%;
-    max-width: none;
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     font-size: 0.875rem;
     color: #556778;
 }
 
-.pag_reg_resumo strong {
-    color: var(--azul-escuro);
+.pag_reg_resumo_ctx {
+    margin: 0 0 6px;
 }
+
+.pag_reg_totais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.pag_reg_total {
+    padding: 8px 12px;
+    border: 1px solid #d7e3ee;
+    border-left-width: 4px;
+    border-radius: 8px;
+    background: #fff;
+    min-width: 0;
+}
+
+.pag_reg_total dt {
+    font-size: 0.75rem;
+    color: #556778;
+}
+
+.pag_reg_total dd {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--azul-escuro);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.pag_reg_total--ok { border-left-color: #2e8b57; }
+.pag_reg_total--aberto { border-left-color: #d9822b; }
+
+.pag_reg_limpar_wrap {
+    align-self: flex-end;
+}
+
+.pag_reg_link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--azul-escuro);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+body.dark-mode .pag_reg_total {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+body.dark-mode .pag_reg_total--ok { border-left-color: #4caf7d; }
+body.dark-mode .pag_reg_total--aberto { border-left-color: #f0a050; }
+body.dark-mode .pag_reg_total dt,
+body.dark-mode .pag_reg_resumo_ctx { color: inherit; opacity: 0.8; }
 
 .pag_reg_loading {
     text-align: center;
@@ -827,12 +877,17 @@
         margin-bottom: 10px;
     }
 
-    .pag_reg_resumo {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        font-size: 0.875rem;
-        margin-bottom: 8px;
+    .pag_reg_totais {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .pag_reg_total {
+        padding: 6px 10px;
+    }
+
+    .pag_reg_total dd {
+        font-size: 0.95rem;
     }
 
     .pag_reg_resumo_massa {
@@ -1036,7 +1091,8 @@ body.dark-mode .pag_reg {
     color: var(--text-main);
 }
 
-body.dark-mode .pag_reg_resumo strong,
+body.dark-mode .pag_reg_total dd,
+body.dark-mode .pag_reg_link,
 body.dark-mode .pag_reg_massa_area span,
 body.dark-mode .pag_reg_resumo_massa_head,
 body.dark-mode .pag_reg_resumo_massa_sec h3,
